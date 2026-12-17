@@ -1,0 +1,16 @@
+{
+  "name": "dtnet-card-game",
+  "version": "1.0.0",
+  "description": "DTNET+ Societal Impacts of Digital Twins card game, multiplayer edition",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "8.18.0"
+  }
+}

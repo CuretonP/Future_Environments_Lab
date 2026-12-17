@@ -1,0 +1,32 @@
+.dtnet-cg { margin: 1.5em 0; }
+.dtnet-cg__frame {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	max-height: 90vh;
+	background: #f2f2f2;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+.dtnet-cg__frame iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	display: block;
+}
+.dtnet-cg__bar { margin: .5em 0 0; text-align: right; }
+.dtnet-cg__fs {
+	font: inherit;
+	font-size: .9em;
+	padding: .4em 1em;
+	border: 1px solid #204e5b;
+	border-radius: 999px;
+	background: #fff;
+	color: #204e5b;
+	cursor: pointer;
+}
+.dtnet-cg__fs:hover, .dtnet-cg__fs:focus-visible { background: #204e5b; color: #fff; }
+.dtnet-cg__frame:fullscreen { max-height: none; border-radius: 0; }
