@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       DTNET+ Card Game
  * Description:       Puts the DTNET+ Societal Impacts of Digital Twins card game on any page or post. Use the "DTNET+ card game" block or the [dtnet_card_game] shortcode.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            DTNET+ Societal Impacts SIG
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DTNET_CG_VERSION', '1.0.0' );
+define( 'DTNET_CG_VERSION', '1.1.0' );
 define( 'DTNET_CG_OPTION', 'dtnet_card_game' );
 define( 'DTNET_CG_QUERY', 'dtnet_card_game' );
 
@@ -135,6 +135,19 @@ add_action( 'template_redirect', function () {
 	}
 	if ( $share ) {
 		$config['DTNET_SHARE_URL'] = $share;
+	}
+	/**
+	 * The "Back to <site>" button on the game's menu. Return an empty url from the
+	 * dtnet_card_game_back_link filter to hide it, or change the label or address.
+	 */
+	$back = apply_filters( 'dtnet_card_game_back_link', array(
+		/* translators: %s: the site's name */
+		'label' => sprintf( __( 'Back to %s', 'dtnet-card-game' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
+		'url'   => home_url( '/' ),
+	) );
+	if ( is_array( $back ) && ! empty( $back['url'] ) ) {
+		$config['DTNET_BACK_URL']   = esc_url_raw( $back['url'] );
+		$config['DTNET_BACK_LABEL'] = isset( $back['label'] ) ? wp_strip_all_tags( $back['label'] ) : __( 'Back to website', 'dtnet-card-game' );
 	}
 	$js = '';
 	foreach ( $config as $k => $v ) {

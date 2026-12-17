@@ -243,12 +243,23 @@ function renderMenu() {
     $("#jback").className = "pri";
     joinChanged();
     $("#invite").hidden = !online;
-    if (online) $("#ilink").textContent = `${window.DTNET_SHARE_URL || location.origin + location.pathname}#${net.table}`;
+    if (online) { const il = $("#ilink"); il.textContent = il.title = `${window.DTNET_SHARE_URL || location.origin + location.pathname}#${net.table}`; }
   }
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { page = +b.dataset.i; renderMenu(); } });
 $("#prev").onclick = () => { page = Math.max(0, page - 1); renderMenu(); };
 $("#next").onclick = () => { page = Math.min(PAGES.length - 1, page + 1); renderMenu(); };
+// "Back to <site>" button: only when the page sets DTNET_BACK_URL (the WordPress plugin does)
+if (window.DTNET_BACK_URL) {
+  const bk = $("#backsite");
+  bk.textContent = "‹ " + (window.DTNET_BACK_LABEL || "Back to website");
+  bk.hidden = false;
+  bk.onclick = () => {
+    const url = String(window.DTNET_BACK_URL);
+    try { (window.top || window).location.href = url; }        // leave the embedding page too, not just the frame
+    catch (e) { location.href = url; }
+  };
+}
 $("#teamlink").onclick = () => { const a = el("a"); a.href = "https://www.dtnetplus.ac.uk/"; a.target = "_blank"; a.rel = "noopener"; a.click(); };
 $("#bnew").onclick = () => hasContent()
   ? confirmBox("Start a new session? Your current boards will be cleared.", () => { act({ t: "reset", board: { id: DTOps.newId(), name: "Board 1" } }); bid = S.boards[0].id; enterBoard(); })

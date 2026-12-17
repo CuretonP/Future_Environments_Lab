@@ -4,7 +4,7 @@ Tags: game, education, digital twins, workshop
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 
 The DTNET+ Societal Impacts of Digital Twins card game, on any page or post.
@@ -35,6 +35,9 @@ Invite links point at the WordPress page the game is on, with the table name aft
 Plugin code: GPLv2 or later. Card artwork and text: DTNET+ Societal Impacts SIG. Fonts: Source Sans 3 and Figtree (SIL Open Font License, see game/fonts). jsPDF 2.5.1: MIT (see game/lib).
 
 == Changelog ==
+
+= 1.1.0 =
+* A "Back to <your site name>" button at the bottom left of the game's menu, linking to the site's home page. Developers can change or hide it with the dtnet_card_game_back_link filter.
 
 = 1.0.0 =
 * First release: block, shortcode, settings page, optional multiplayer server.
