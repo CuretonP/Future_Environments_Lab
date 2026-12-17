@@ -4,7 +4,8 @@ A digital version of the **DTNET+ Skeleton Card Pack**, built to get groups talk
 
 It runs in any modern browser. You can play on your own, put it on a WordPress site, or run a small server so several groups can play live at the same time.
 
-**Play it online:** https://curetonp.github.io/Future_Environments_Lab/
+**Play it online:** https://curetonp.github.io/Future_Environments_Lab/  
+**Design files on Figma Community:** https://www.figma.com/community/file/1522554687083580071
 
 ![A gameboard in play, with cards sorted into zones, connected post-its and icons](docs/board.png)
 
@@ -129,6 +130,10 @@ docs/                    multiplayer guide and screenshots
 ```
 
 The web game is plain HTML, CSS and JavaScript, with no build step. Every change to a board is an "operation" that `ops.js` checks and applies. The server runs the same checks and refuses anything they don't allow, so the browser and the server always agree on the rules.
+
+## Design files
+
+The original design files for the card pack are on Figma Community: https://www.figma.com/community/file/1522554687083580071. You can open them or duplicate them into your own Figma account.
 
 ## Contributing
 
